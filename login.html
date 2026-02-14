@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Quiz App</title>
+  <style>
+    body { background:#09001d; color:#fff; font-family:'Poppins',sans-serif; display:flex; justify-content:center; align-items:center; height:100vh; margin:0;}
+    .login-box { background:#0a001f; padding:30px; border:2px solid #c40094; border-radius:8px; width:350px; text-align:center;}
+    input { width:100%; padding:12px; margin:10px 0; border:1px solid #c40094; border-radius:5px; background:#09001d; color:#fff; font-size:16px;}
+    button { width:100%; padding:12px; margin-top:10px; background:#c40094; border:none; color:#fff; font-weight:600; cursor:pointer; border-radius:5px; font-size:16px;}
+    button:hover { background:#950170;}
+    p { margin-top:10px; font-size:14px;}
+    a { color:#c40094; text-decoration:none;}
+  </style>
+</head>
+<body>
+<div class="login-box">
+  <h2>Login</h2>
+  <input type="email" id="email" placeholder="Email" />
+  <input type="password" id="password" placeholder="Password" />
+  <button id="loginBtn">Login</button>
+  <p>Don't have an account? <a href="signup.html">Sign Up</a></p>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+  import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyD7UEh2Mx23Jl58nIYFEYTDXVhhqwsk3Yg",
+    authDomain: "quiz-app-fmp-7b3c4.firebaseapp.com",
+    projectId: "quiz-app-fmp-7b3c4",
+    storageBucket: "quiz-app-fmp-7b3c4.firebasestorage.app",
+    messagingSenderId: "246392935357",
+    appId: "1:246392935357:web:fedb36db06a490e518f8d4"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  document.getElementById("loginBtn").addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if(!email || !password){
+      alert("Both fields are required!");
+      return;
+    }
+
+    try{
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.href = "index.html"; // quiz page
+    } catch(error){
+      alert(error.message);
+    }
+  });
+</script>
+</body>
+</html>

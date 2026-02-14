@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaderboard</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{
+      background:#09001d;
+      color:white;
+      padding:40px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    .leaderboard-box{
+      max-width:600px;
+      margin:auto;
+      border:2px solid #c40094;
+      padding:30px;
+      border-radius:10px;
+      background:rgba(255,255,255,0.05);
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:20px;
+    }
+
+    .user-score{
+      display:flex;
+      justify-content:space-between;
+      padding:10px;
+      margin:10px 0;
+      border-bottom:1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div class="leaderboard-box">
+  <h2>Leaderboard</h2>
+  <div id="leaderboardList"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
